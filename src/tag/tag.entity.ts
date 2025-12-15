@@ -1,10 +1,13 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn } from 'typeorm';
 
-@Entity({ name: 'tags' })
+@Entity('tags')
 export class TagEntity {
     @PrimaryGeneratedColumn()
     id: number;
 
     @Column()
     name: string;
+
+    @CreateDateColumn()
+    createdAt: Date;
 }
